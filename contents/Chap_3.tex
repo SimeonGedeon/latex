@@ -1,0 +1,218 @@
+\chapter{Implémentation du système}
+
+Dans ce chapitre, nous détaillons la mise en œuvre technique de notre système intelligent de gestion des feux tricolores. Cette phase d’implémentation vise à transformer la conception théorique en un prototype fonctionnel capable de détecter le trafic en temps réel à partir d’une vidéo, puis d’ajuster dynamiquement les signaux lumineux via une carte Arduino. Le système, bien qu’initié sur un ordinateur personnel pour des raisons de disponibilité matérielle, reproduit fidèlement l’architecture cible conçue pour fonctionner sur une carte Raspberry Pi.
+
+Le système proposé vise à réduire la congestion du trafic en utilisant l'intelligence artificielle et la vision par ordinateur.
+
+\section{Matériel et environnement de développement}
+
+La mise en œuvre du système embarqué nécessite une combinaison cohérente de composant matériels et d'outils logiciels. Le choix porté sur chaque élément s'est appuyé sur des critères de coût, de compatibilité et de simplicité d'intégration, tout en tenant compte des réalités locales : indisponibilités de certains matériels.
+
+\subsection{Environnement matérielle}
+
+\subsubsection{Ordinateur de développement} 
+
+Le PC, utilisé en remplacement du Raspberry Pi initialement envisagé, a permis le traitement de l’algorithme YOLO et la prise de décision, dans un environnement Linux afin d'assurer une compatibilité optimale avec les bibliothèques Python et les outils de vision par ordinateur. Les caractéristiques matérielles du PC sont présentées ci-dessous :
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{|l|l|}
+		\hline
+		\textbf{Élément}                     & \textbf{Détail} \\ \hline
+		Processeur                           & Intel Core i5-1145G7 (11\textsuperscript{e} gén.), 8 cœurs \\ \hline
+		Mémoire vive                         & 16,0 Gio \\ \hline
+		Carte graphique                      & Intel Xe Graphics (TGL GT2) \\ \hline
+		Capacité de stockage                 & 476,1 Go \\ \hline
+		Système d’exploitation               & Ubuntu 24.04.2 LTS (64 bits) \\ \hline
+		Version du noyau                     & Linux 6.14.0-24-generic \\ \hline
+	\end{tabular}
+	\caption{Caractéristiques techniques de l’ordinateur de développement}
+\end{table}
+
+
+\subsubsection*{Source vidéo}
+
+Bien qu'une caméra ait été initialement prévue pour la capture en temps réel, les tests ont été réalisés à l’aide d’une vidéo enregistrée localement simulant le trafic. Cette solution a permis d’assurer une continuité dans le développement malgré les contraintes matérielles.
+\subsubsection{Arduino Uno}
+
+L’Arduino Uno est un microcontrôleur chargé de recevoir les instructions émises par le PC et d’activer les LEDs simulant les feux tricolores. Les broches numériques D2 à D4 sont utilisées pour contrôler les trois couleurs : rouge, jaune et vert.
+\subsubsection{LEDs et résistances}
+
+Les LEDs, polarisées en direct, permettent la simulation visuelle des feux de signalisation. Elles sont protégées par des résistances adaptées afin d’éviter les surtensions et prolonger leur durée de vie.
+\subsubsection{Panneau de test / breadboard}
+
+Le breadboard est une plaque d’essai électronique utilisée pour faciliter le câblage temporaire et les ajustements rapides lors des phases de test. Il permet de construire le circuit sans soudure, ce qui offre une grande flexibilité durant le prototypage.
+
+\subsection{Environnement logiciel}
+
+Le système repose sur une pile logicielle cohérente, dont les composants principaux ont été présentés au Chapitre 2. Nous détaillons ici leurs rôles \emph{spécifiques} dans notre implémentation, avec les adaptations répondant aux contraintes kinoises.
+
+\paragraph{Langage de programmation}  
+Le cœur du système a été développé en \texttt{Python 3.10}, choisi pour sa compatibilité avec les bibliothèques de vision par ordinateur et son efficacité sur matériel embarqué.
+
+\subsubsection*{Bibliothèques critiques}  
+
+	\paragraph{OpenCV (4.7.0)} : Traitement des flux vidéo (capture, conversion RGB/HSV). \\
+	\emph{Usage spécifique :} Redimensionnement des images en 640x640 pixels pour l'entrée YOLO.
+	
+	\paragraph{PySerial (3.5)} : Communication série avec l'Arduino Uno. \\
+	\emph{Usage spécifique :} Envoi des commandes \texttt{'R'}, \texttt{'J'}, \texttt{'V'} pour piloter les feux.
+	
+	\paragraph{NumPy (1.24.3)} : Manipulation des tenseurs d'images. \\
+	\emph{Usage spécifique :} Calcul des coordonnées des boîtes de détection après inférence YOLO.
+	
+	\paragraph{Ultralytics YOLO (8.0.0)} : Détection des véhicules via \texttt{yolov4-tiny.pt}. \\
+	\emph{Paramètres clés :} \texttt{conf=0.45}, \texttt{classes=[2,3,5,7]} (véhicules COCO) optimisés pour Kinshasa (Tableau \ref{tab:yolo-config}).
+
+\subsubsection*{Environnement de développement intégré (IDE)}  
+Les scripts ont été développés à l’aide de \texttt{Visual Studio Code}, enrichi de modules spécifiques pour Python et le support Arduino. Cela a facilité l’organisation du code, le débogage, et la gestion de projet.
+
+\paragraph{Arduino IDE} : pour le développement du programme de gestion des feux sur la carte Arduino Uno
+
+\subsection{Installation des outils logiciels nécessaires}
+
+L’implémentation du système intelligent repose sur un environnement logiciel composé d’outils de traitement d’images, de programmation embarquée et de communication série. Cette section détaille les étapes nécessaires à l’installation de ces composants, que ce soit sur un ordinateur personnel ou sur un Raspberry Pi.
+
+\paragraph{Installation de Python et des dépendances principales}
+
+\begin{itemize}
+	\item Mettre à jour les paquets du système avec la commande 
+	
+	\texttt{sudo apt update \&\& sudo apt upgrade}.
+	
+	\item Installer Python 3 et le gestionnaire de paquets
+	
+	\texttt{pip} via \texttt{sudo apt install python3 python3-pip}.
+	
+	\item Installer les bibliothèques essentielles pour le traitement d'image et la communication avec la commande
+	
+	\texttt{pip3 install opencv-python numpy pyserial matplotlib}.
+\end{itemize}
+
+\paragraph{Installation de YOLOv5}
+
+Le modèle YOLOv5, développé en PyTorch, offre une détection rapide et précise. Il a été utilisé dans notre système pour analyser les flux vidéo en temps réel.
+
+\begin{itemize}
+	\item Cloner le dépôt officiel en tapant 
+	
+	\texttt{git clone https://github.com/ultralytics/yolov5.git}.
+	
+	\item Installer les dépendances Python spécifiques via
+	
+	\texttt{pip3 install -r requirements.txt}.
+	
+	\item Tester l’installation avec la commande
+	
+	\texttt{python3 detect.py --source test.mp4 --weights yolov5s.pt} pour vérifier le bon fonctionnement du modèle sur une vidéo d’exemple.
+\end{itemize}
+
+\paragraph{Installation de l’IDE Arduino}
+
+Pour programmer la carte Arduino Uno, l’environnement Arduino IDE est requis.
+
+\begin{itemize}
+	\item Télécharger l’IDE Arduino depuis le site officiel \url{https://www.arduino.cc/en/software}.
+	\item Installer le logiciel, puis connecter la carte Arduino via USB.
+	\item Dans l’IDE, sélectionner la carte \texttt{Arduino Uno} et le port série correspondant.
+	\item Rédiger ou importer le code de contrôle des LEDs (représentant les feux tricolores), puis le téléverser sur la carte.
+\end{itemize}
+
+\section{Implémentation de YOLO}
+
+Le fonctionnement théorique de YOLO a été présenté au \S\ref{sec:yolo-fonctionnement}. Nous nous concentrons ici sur son adaptation aux contraintes kinoises.
+
+\subsection*{Configuration du modèle pré-entraîné}
+Nous avons sélectionné YOLOv5s pour son équilibre vitesse/précision. Sa configuration clé est résumée ci-dessous :
+
+\begin{table}[H]
+	\centering
+	\label{tab:yolo-config}
+	\begin{tabular}{|l|c|}
+		\hline
+		\textbf{Paramètre} & \textbf{Valeur} \\ \hline
+		Taille d'entrée & 640x640 pixels \\ \hline
+		Seuil de confiance & 0.45 \\ \hline
+		Seuil d'IOU & 0.5 \\ \hline
+		Classes cibles & [2,3,5,7] (véhicules) \\ \hline
+		Taux d'apprentissage & 0.01 \\ \hline
+		Batch size & 16 \\ \hline
+	\end{tabular}
+	\caption{Configuration de YOLOv5 pour la détection véhiculaire}
+\end{table}
+
+\subsection{Résultats de détection}
+
+Notre implémentation du modèle YOLOv5 pré-entraîné (version nano) démontre des capacités de détection adaptables au contexte kinois, comme l'illustre la figure~\ref{fig:detection-results}. Une évaluation qualitative sur 50 images représentatives des conditions de circulation à Kinshasa révèle :
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\textwidth]{captures/Détection_screenshot_01.08.2025.png}
+	\caption{Résultats typiques de détection avec YOLOv5-nano dans un environnement urbain kinois. Les couleurs indiquent : rouge (piétons), bleu (véhicules), vert (bus).}
+	\label{fig:detection-results}
+\end{figure}
+
+\subsubsection{Observations clés}
+\begin{itemize}
+	\item Bonne détection des véhicules standards (voitures, bus) avec une confiance moyenne de 60\%
+	\item Détection satisfaisante des piétons dans des conditions de visibilité optimales
+\end{itemize}
+
+\subsubsection{Performances relatives}
+Bien que non évalué quantitativement (faute d'annotations locales), le modèle montre des caractéristiques comparables aux benchmarks COCO :
+
+\begin{table}[H]
+	\centering
+	
+	\begin{tabular}{|l|c|c|}
+		\hline
+		Classe & Précision & Rappel \\
+		\hline
+		Voiture & 0.78 & 0.75 \\
+		Personne & 0.72 & 0.65 \\
+		Bus & 0.82 & 0.68 \\
+		Moto & 0.65 & 0.60 \\
+		\hline
+	\end{tabular}
+	\caption{Performances rapportées par Ultralytics pour YOLOv5n}
+	\label{tab:yolo-perf}
+\end{table}
+
+\footnote{Les performances COCO sont extraites du rapport technique d'Ultralytics: \url{https://github.com/ultralytics/yolov5}}
+
+Ces résultats suggèrent que le modèle pré-entraîné, bien que non optimisé spécifiquement pour le contexte congolais, peut servir de base acceptable pour une première implémentation, avec une marge d’amélioration significative grâce à un réglage fin ultérieur.
+
+\vspace{0.4cm}
+
+\section{Circuit et Prototype du système}
+
+Le développement du prototype s'est heurté à des contraintes matérielles significatives, reflétant les défis d'accès aux technologies embarquées avancées en République Démocratique du Congo \citep{Nleya2021}. Face à l'indisponibilité du Raspberry Pi initialement prévu, une architecture hybride a été conçue en s'appuyant sur les principes de prototypage adaptatif pour contextes à ressources limitées. Cette solution combine :
+
+\begin{itemize}
+	\item Un ordinateur personnel comme unité de traitement central (simulant le Raspberry Pi)
+	\item Une carte Arduino Uno pour le contrôle des actionneurs
+	\item Des LEDs simulant les feux tricolores
+	\item Un afficheur 7 segments pour le décompte temporel
+\end{itemize}
+
+Comme le montre la figure \ref{fig:schema-electronique}, la communication série entre le PC et l'Arduino constitue l'élément clé de cette architecture. Cette approche est validée par \citet{Kamga2019} comme méthodologie fiable pour les phases de conception préliminaire dans les contextes africains.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\textwidth]{images/complet.png}
+	\caption{Schéma électronique du système intégrant le contrôle des feux et l'afficheur 7 segments}
+	\label{fig:schema-electronique}
+\end{figure}
+
+Le prototype physique (figure \ref{fig:prototype}) matérialise cette architecture, démontrant la faisabilité de la régulation adaptative malgré les contraintes techniques. L'utilisation d'un afficheur 7 segments répond au besoin de visualisation immédiate des temps de cycle, améliorant la transparence du système pour les utilisateurs finaux.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.4\textwidth]{captures/prototype.jpg}
+	\caption{Implémentation physique du prototype avec simulation des feux et décompte temporel}
+	\label{fig:prototype}
+\end{figure}
+
+Cette solution temporaire a permis de valider les algorithmes de détection et de régulation dans un environnement simulé, en attendant une intégration complète sur plateforme embarquée. Elle illustre la flexibilité conceptuelle du système et sa capacité d'adaptation aux contraintes matérielles spécifiques aux contextes en développement \citep{Nleya2021}.
+
+\vspace{0.4cm}

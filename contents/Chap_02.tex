@@ -1,0 +1,163 @@
+\chapter{Architecture du Système}\label{architecture_systeme}
+
+\section{Introduction}
+
+Dans le chapitre~\ref{Chap:concept_theorique_revue}, nous avons examiné les systèmes existants de gestion des feux tricolores, notamment ceux à cycles fixes, qui présentent de sérieuses limites face aux réalités actuelles de la circulation urbaine. Leur manque d’adaptabilité face à la densité réelle du trafic engendre souvent des embouteillages, une perte de temps pour les usagers et une consommation excessive de carburant.
+
+Le système que nous proposons dans ce mémoire tente de répondre à ces défis en adoptant une approche basée sur la vision par ordinateur et l’intelligence artificielle. Contrairement à certains projets qui répartissent les fonctions sur plusieurs composants (comme l’utilisation combinée d’un microcontrôleur et d’un ordinateur), nous avons choisi de centraliser l’ensemble du traitement sur un seul Raspberry Pi. Ce choix n’est pas seulement technique : il s’est imposé face aux contraintes matérielles disponibles et à la volonté de concevoir un prototype simple, autonome et facilement déployable.
+
+Ce chapitre est donc consacré à la présentation de l’architecture générale du système, de ses composants matériels et logiciels, des modules fonctionnels, ainsi que de l’enchaînement logique de ces éléments pour assurer un fonctionnement fluide du carrefour intelligent.
+
+Enfin, nous prendrons un moment pour décrire les caractéristiques concrètes de notre système : ce qu’il est capable de faire, ses limites actuelles, et les possibilités d’évolution à l’avenir.
+
+\section{Architecture générale du système}
+
+L’architecture globale repose sur une logique modulaire et autonome, structurée en quatre grands blocs fonctionnels. Toutes les opérations, de la capture d’image, à l’analyse du trafic, jusqu’à la commande des feux, sont gérées localement sur une seule unité : le Raspberry Pi.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.45\textwidth]{images/architecture_du_système.png}
+	\caption{Architecture générale du système}
+	\label{fig:architecture_du_système}
+\end{figure}
+
+Le fonctionnement suit un cycle séquentiel composé des étapes suivantes :
+
+\begin{itemize}
+	\item \textbf{Capture vidéo} : une caméra fixée en hauteur filme en temps réel le carrefour. Elle produit des images exploitables, suffisamment nettes pour être analysées automatiquement.
+	
+	\item \textbf{Détection d’objets} : un modèle d’intelligence artificielle (dans notre cas, YOLOv4) est appliqué aux images capturées pour détecter les véhicules présents sur chaque voie.
+	
+	\item \textbf{Comptage des véhicules} : une fois les objets identifiés, le système calcule le nombre de véhicules par voie, afin d’évaluer la densité du trafic.
+	
+	\item \textbf{Prise de décision} : en fonction du nombre de véhicules détectés sur chaque axe, le système attribue dynamiquement un temps de feu vert adapté, en appliquant une formule simple.
+	
+	\item \textbf{Commande des feux} : le Raspberry Pi active directement les feux tricolores simulés par des LEDs via ses ports GPIO.
+	
+	\item \textbf{Répétition du cycle} : une fois le temps attribué écoulé, le feu passe à la voie suivante selon une logique cyclique. Le processus se répète ainsi en boucle.
+\end{itemize}
+
+Ce système est donc capable de fonctionner en autonomie complète, sans dépendance externe, tout en s’adaptant dynamiquement à la circulation réelle. Il représente une première étape vers une solution concrète et localement applicable dans un contexte urbain.
+
+\section{Architecture matérielle et logicielle du système}
+
+Le système repose sur une architecture matérielle simple, intégrant uniquement les éléments essentiels à la détection du trafic et à la commande des feux tricolores simulés par des LEDs. Cette architecture est entièrement basée sur le Raspberry Pi, qui centralise à lui seul l’ensemble des traitements : de la capture d’image jusqu’au pilotage des sorties.
+
+La partie logicielle, quant à elle, est développée en Python, en s’appuyant sur des bibliothèques open-source telles qu’\textit{OpenCV}, \textit{Ultralytics}, ou encore \textit{GPIO Zero}, qui facilitent respectivement la gestion d’images, la détection d’objets, et le contrôle matériel.
+
+\subsection{Raspberry Pi 4}
+
+Le Raspberry Pi est un nano-ordinateur monocarte conçu par \textit{Eben Upton} et son équipe au sein des laboratoires de l’Université de Cambridge. Très utilisé dans les projets de robotique, de domotique ou d’intelligence embarquée, il représente une solution abordable et polyvalente pour l’implémentation de systèmes intelligents.
+
+Dans le cadre de ce projet, le Raspberry Pi joue un rôle central : il assure la capture vidéo, l’analyse des images à l’aide d’un modèle d’intelligence artificielle, le calcul des temps de feu, et la commande directe des LEDs. Il fonctionne ainsi comme le \textbf{cerveau unique} du système.
+
+Ce modèle embarque :
+\begin{itemize}
+	\item Un processeur \textbf{quad-core à 1.5 GHz}, largement suffisant pour exécuter un modèle léger de vision par ordinateur ;
+	\item \textbf{4 Go de mémoire RAM}, assurant un traitement fluide sans surcharge ;
+	\item Et surtout, des \textbf{ports GPIO (General Purpose Input/Output)} qui permettent le contrôle direct des composants externes comme les LEDs.
+\end{itemize}
+
+Les broches GPIO agissent comme une interface programmable entre le Raspberry Pi et les périphériques physiques. Elles sont utilisées ici pour simuler les feux tricolores à travers des signaux numériques simples.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.40\textwidth]{images/broches_gpio.png}
+	\caption{Broches GPIO sur un Raspberry Pi 4}
+	\label{fig:raspberry_broches_gpio}
+\end{figure}
+
+Une caméra est connectée à la carte, généralement via un port CSI ou USB. Elle capture en continu des images du carrefour, qui servent de base à l’analyse. Sa position est choisie de manière stratégique afin d’offrir une vue complète et dégagée de l’intersection. Les images obtenues sont directement transmises au module de détection d’objets pour analyse.
+
+\subsection{Environnement logiciel}
+
+Le système d’exploitation utilisé est \textit{Raspberry Pi OS Lite}, une distribution basée sur Debian. Elle est légère, rapide et bien adaptée à une exécution sans interface graphique, ce qui permet de maximiser les performances du Raspberry Pi.
+
+\vspace{0.3cm}
+\paragraph{Python :}  
+Le langage de programmation utilisé est \textbf{Python}, un langage interprété, orienté objet, très populaire dans le domaine de l’intelligence artificielle et du prototypage rapide. Il a été développé par \textit{Guido van Rossum} au centre de recherche \textit{CWI} à Amsterdam. Sa richesse en bibliothèques open-source en fait un choix idéal pour ce type de projet.
+
+Les principales bibliothèques utilisées sont :
+
+\begin{itemize}
+	\item \textbf{OpenCV} : pour gérer la capture d’images et le flux vidéo.
+	\item \textbf{Ultralytics} : pour exécuter le modèle de détection YOLOv4.
+	\item \textbf{GPIO Zero} : pour piloter les LEDs via les broches GPIO.
+	\item \textbf{time} : pour gérer les temporisations et les délais dans le cycle.
+\end{itemize}
+
+\vspace{0.3cm}
+\paragraph{Modèle de détection – YOLOv4 :}  
+Le cœur du module de perception repose sur le modèle \textbf{YOLOv4}, développé par l’équipe d’\textit{Ultralytics}. Ce modèle de détection d’objets en temps réel est réputé pour sa rapidité et sa précision, même dans des environnements contraints. Il permet d’identifier plusieurs véhicules dans une seule image, ce qui est essentiel pour notre système.
+
+Dans ce projet, nous utilisons une version légère, pré-entraînée (\textit{YOLOv4-s}), spécialement adaptée à l’exécution sur Raspberry Pi. Un seuil de confiance de \textbf{0,4} a été défini afin de réduire les fausses détections, tout en maintenant une bonne sensibilité.
+
+\section{Logique de régulation adaptative}
+
+Le système de gestion du trafic repose sur une régulation dynamique du temps de feu vert selon la densité réelle observée. La logique embarquée calcule le temps de passage sur la base du nombre de véhicules détectés, en tenant compte de certaines contraintes fonctionnelles.
+
+Le programme suit un cycle opérationnel clair et récurrent, structuré comme suit :
+
+\begin{enumerate}
+	\item Capture d’une image à partir de la caméra.
+	\item Passage de cette image dans le modèle YOLO pour détecter les véhicules.
+	\item Comptage du nombre de véhicules présents sur chaque voie.
+	\item Application d’une règle d’adaptation : 
+	\begin{center}
+		\textit{temps\_vert} \(=\) \textit{nombre\_vehicules} \(\times\) \textit{3 secondes}
+	\end{center}
+	avec une limite maximale fixée à \textbf{30 secondes}, même en cas de congestion, afin d’assurer l'équilibre entre les voies.
+	\item Activation des LEDs correspondant à la voie prioritaire via les ports GPIO.
+	\item Passage à la voie suivante, puis répétition du cycle.
+\end{enumerate}
+	
+    Comme le montre le diagramme \ref{fig:diagramme_uml}, la régulation suit une logique prédictive simple mais efficace. La saturation déclenche un mécanisme de report équilibré : les véhicules excédentaires sont traités au cycle suivant, évitant ainsi l'engorgement d'une seule voie.
+    
+    \begin{figure}[H]
+    	\centering
+    	\includegraphics[width=0.8\textwidth]{images/diagramme_uml.png}
+    	\caption{Diagramme d'activité UML du cycle de régulation. Les zones rouges indiquent les contraintes temporelles critiques.}
+    	\label{fig:diagramme_uml}
+    \end{figure}
+
+\subsection*{Cas de saturation}
+
+Si le nombre de véhicules dépasse la limite autorisée pour un cycle (par exemple, 10 véhicules), le système attribue le temps maximal de 30 secondes, puis reporte les véhicules restants au cycle suivant. Cela garantit une rotation équilibrée entre les voies tout en limitant les congestions.
+
+\section{Capacités, limites et perspectives du système}
+
+Le système développé dans ce mémoire constitue une réponse pragmatique à la problématique de la congestion routière observée dans la ville de Kinshasa. Conçu pour fonctionner de manière embarquée et autonome, il offre une régulation adaptative des feux tricolores en fonction du trafic réel capté par vision par ordinateur.
+
+À ce stade, \textbf{le système gère un seul carrefour de manière locale}, sans coordination avec d’autres intersections. Ce choix de départ simplifie l’implémentation et permet de valider la logique de régulation à petite échelle. Toutefois, pour répondre aux besoins réels d’une circulation urbaine étendue, une mise en réseau de plusieurs carrefours intelligents devient indispensable.
+
+\subsection*{Capacités actuelles}
+
+\begin{itemize}
+	\item Détection automatique et embarquée des véhicules par YOLOv4 ;
+	\item Calcul dynamique du temps de feu vert selon la densité du trafic ;
+	\item Commande locale des feux via les ports GPIO du Raspberry Pi ;
+	\item Fonctionnement autonome sans serveur externe ni connexion réseau.
+\end{itemize}
+
+\subsection*{Limites identifiées}
+
+\begin{itemize}
+	\item Sensibilité à la lumière : la caméra perd en fiabilité en faible luminosité ;
+	\item Non prise en compte des véhicules prioritaires et des piétons ;
+	\item Absence de coordination inter-carrefours : chaque unité fonctionne de manière isolée ;
+	\item Manque d’historique exploité : pas de mémoire des motifs de trafic selon les jours ou heures.
+\end{itemize}
+
+\subsection*{Perspectives d’évolution}
+
+Pour aller plus loin, le système pourrait être enrichi par :
+
+\begin{itemize}
+	\item L'ajout d'une \textbf{connexion réseau (Wi-Fi ou LoRa)} entre les Raspberry Pi afin de synchroniser plusieurs intersections ;
+	\item Le développement d’un \textbf{protocole léger de communication} pour échanger les données de trafic entre carrefours, par exemple via MQTT ou sockets TCP ;
+	\item La création d’un \textbf{module central de coordination} ou d’une logique distribuée permettant d’ajuster les cycles des feux en fonction du trafic en amont et en aval ;
+	\item L’utilisation de l’\textbf{historique de circulation stocké localement}, afin de prédire les flux à certains horaires et ajuster les régulations à l’avance.
+\end{itemize}
+
+Ces améliorations permettraient au système de passer d’un fonctionnement \textbf{mono-carrefour autonome} à une logique de \textbf{régulation urbaine coordonnée}, tout en restant fidèle aux principes d’accessibilité, de modularité et d’adaptabilité au contexte congolais.
+

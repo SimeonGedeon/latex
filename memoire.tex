@@ -1,0 +1,253 @@
+\documentclass[12pt]{report}
+\usepackage[a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[numbers,square]{natbib} % Style [1]
+\usepackage[french]{babel}
+
+\addto\captionsfrench{
+	\renewcommand{\contentsname}{Table des matières}
+	\renewcommand{\listfigurename}{Liste des figures}
+	\renewcommand{\listtablename}{Liste des tableaux}
+	\renewcommand{\chaptername}{Chapitre}
+}
+
+\setcitestyle{aysep={,}} % Pour la virgule entre auteur et année
+\usepackage{csquotes}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\setcounter{tocdepth}{1}  % 0 = chapitres seulement, 1 = + sections
+\usepackage{algorithm}      % Pour l'environnement algorithm
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+	basicstyle=\ttfamily\small,
+	breaklines=true,
+	frame=single,
+	commentstyle=\color{gray},
+	keywordstyle=\color{blue},
+	stringstyle=\color{red},
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	stepnumber=1,
+	numbersep=5pt
+}
+
+\usepackage{amssymb}
+
+\usepackage{booktabs}
+\usepackage{tablefootnote}
+\usepackage[bottom]{footmisc}
+\usepackage[toc,acronym]{glossaries}
+\makeglossaries
+
+\lstdefinelanguage{json}{
+	morestring=[b]",
+	morecomment=[l]{//},
+	moredelim=[s][\color{black}]{\{}{\}},
+	moredelim=[s][\color{black}]{[}{]},
+	stringstyle=\color{blue},
+	commentstyle=\color{gray},
+	keywordstyle=\color{magenta},
+	showstringspaces=false
+}
+
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip} % Améliore l'espacement entre paragraphes
+\setlength{\parindent}{15pt} % Indentation de paragraphe
+
+\DeclareUnicodeCharacter{202F}{\,}
+
+% ========================================================
+% CORRECTION DE LA NUMÉROTATION ROMAINE DES PAGES PRÉLIMINAIRES
+% ========================================================
+
+% Configuration des en-têtes/pieds de page pour les préliminaires
+\fancypagestyle{frontmatter}{
+	\fancyhf{}
+	\fancyfoot[C]{\thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+% Configuration des en-têtes/pieds de page pour le corps du document
+\fancypagestyle{mainmatter}{
+	\fancyhf{}
+	\fancyhead[R]{\thepage}
+	\fancyhead[L]{\nouppercase{\leftmark}}
+	\renewcommand{\headrulewidth}{0.4pt}
+}
+
+\setlength{\headheight}{14.5pt}
+\pagestyle{frontmatter} % Style par défaut pour les préliminaires
+
+% Style des titres
+\titleformat{\chapter}[display]
+{\normalfont\bfseries}
+{\chaptername\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-30pt}{20pt}
+
+\titleformat{\section}
+{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}
+{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+% Configuration de la bibliographie
+\bibliographystyle{plainnat} % Style numérique standard
+\setlength{\bibsep}{0.5em} % Espacement entre les entrées
+
+% Configuration des listes
+\setlist[itemize]{noitemsep, topsep=0pt}
+
+\newacronym{sti}{STI}{Systèmes de Transport Intelligents}
+\newacronym{ia}{IA}{Intelligence Artificielle}
+\newacronym{pc}{PC}{Ordinateur Personnel}
+\newacronym{yolo}{YOLO}{You Only Look Once}
+\newacronym{iot}{IoT}{Internet des Objets}
+\newacronym{rdc}{RDC}{République Démocrarique du Congo}
+\newacronym{v2i}{V2I}{Vehicle-to-Infrastructure}
+\newacronym{vo}{VO}{Vision par Ordinateur}
+\newacronym{ml}{ML}{Machine Learning}
+\newacronym{nlp}{NLP}{Natural Language Processing}
+\newacronym{acp}{ACP}{Analyse en Composantes Principales}
+\newacronym{cnn}{CNN}{Convolutional Neural Networks}
+\newacronym{ssd}{SSD}{Single Shot MultiBox Detector}
+\newacronym{gpio}{GPIO}{General Purpose Input/Output}
+
+% ========================================================
+% DÉBUT DU DOCUMENT
+% ========================================================
+\begin{document}
+	\onehalfspacing
+	
+	% Pages préliminaires en chiffres romains
+	\pagenumbering{roman}
+	
+	% Page de titre (sans numéro)
+	\begin{titlepage}
+		\centering
+		{\Huge\bfseries Université de Kinshasa\par}
+		\vspace{1cm}
+		\includegraphics[width=0.2\textwidth]{logo.png}\\
+		\vspace{1cm}
+		{\Large \textbf{Faculté des Sciences et Technologies}\\Mention Informatique\par}
+		\vfill
+		{\Large\bfseries Système de carrefour intelligent adaptatif basé sur la vision par ordinateur\par}
+		\vfill
+		{\large Mémoire présenté pour l'obtention du diplôme de\\Licence en Informatique\par}
+		\vspace{1.5cm}
+		{\Large\bfseries KIMBUNGU SIMÉON Gédéon\par}
+		\vfill
+		{\large Sous la direction de :\\Prof. Dr. Jordan MASAKUNA\par}
+		\vspace{1cm}
+		{\large Année Universitaire 2023-2024\par}
+	\end{titlepage}
+	
+	% Épigraphe (page séparée, numérotée ii)
+	\cleardoublepage
+	\chapter*{Épigraphe}
+	\thispagestyle{frontmatter}
+	\vspace*{\fill}
+	\begin{center}
+		%\textit{Si le seul outil que vous avez est un marteau, vous verrez tout problème comme un clou.}\\
+		%\vspace{1em}
+		%\textit{- Abraham Maslow}
+		
+		\textit{Formez-vous, armez-vous de sciences jusqu'aux dents (...) et arrachez votre patrimoine culturel.} \\
+		\vspace{1em}
+		\textit{Cheikh Anta Diop}
+	\end{center}
+	\vspace*{\fill}
+	
+	% Dédicace (page numérotée iii)
+	\cleardoublepage
+	\chapter*{Dédicace}
+	\addcontentsline{toc}{chapter}{Dédicace}
+	\thispagestyle{frontmatter}
+	\vspace*{\fill}
+	\begin{flushright}
+		\large\itshape
+		À l'Éternel Dieu Tout Puissant et Tout suffisant, à lui soit la gloire et l'honneur.\\
+		À ma famille, pour leur soutien indéfectible.\\
+		À mes professeurs, pour leur précieux enseignement.\\
+		À tous ceux qui croient en l'innovation technologique.
+	\end{flushright}
+	\vspace*{\fill}
+	
+	% Remerciements (page numérotée iv)
+	\cleardoublepage
+	\chapter*{Remerciements}
+	\addcontentsline{toc}{chapter}{Remerciements}
+	\thispagestyle{frontmatter}
+	
+	Je tiens à exprimer ma profonde gratitude à toutes les personnes qui ont contribué à la réalisation de ce mémoire :
+	
+	\begin{itemize}
+		\item À mon directeur de mémoire, le \textbf{Prof. Dr. Jordan MASAKUNA}, pour son expertise, sa disponibilité et ses conseils avisés
+		\item Aux enseignants de ma mention informatique de la Faculté des Sciences et Technologies
+		\item À mes collègues pour les fructueux échanges techniques
+		\item À ma famille pour son soutien constant tout au long de mes études
+	\end{itemize}
+	
+	% Résumé et Abstract (page numérotée v)
+	\cleardoublepage
+	\chapter*{Résumé}
+	\addcontentsline{toc}{chapter}{Résumé}
+	\thispagestyle{frontmatter}
+	\input{./content/resumer.tex}
+	
+	% Tables des matières et listes (pages numérotées vii, viii, etc.)
+	\cleardoublepage
+	\tableofcontents
+	\addcontentsline{toc}{chapter}{Table des matières}
+	
+	\cleardoublepage
+	\listoffigures
+	\addcontentsline{toc}{chapter}{Liste des figures}
+	
+	\cleardoublepage
+	\listoftables
+	\addcontentsline{toc}{chapter}{Liste des tableaux}
+	
+	\cleardoublepage
+	\printglossary[type=\acronymtype, title={Liste des abréviations}, toctitle={Liste des abréviations}]
+
+	
+	% ========================================================
+	% CORPS DU DOCUMENT - NUMÉROTATION ARABE
+	% ========================================================
+	\cleardoublepage
+	\pagestyle{mainmatter} % Changement de style pour le corps du document
+	\pagenumbering{arabic} % Passage à la numérotation arabe
+	\setcounter{page}{1}   % Réinitialisation du compteur de pages
+	
+	% Corps du mémoire
+	\input{./contents/introduction.tex}
+	\input{./contents/chap01} % Concepts théoriques et revue de littérature
+	\input{./contents/Chap_2} % Architecture du système
+	\input{./contents/Chap_3} % Implémentation et résultats
+	
+	% Conclusion
+	\input{./contents/conclusion.tex}
+		
+	
+	% Bibliographie
+	\cleardoublepage
+	\addcontentsline{toc}{chapter}{Bibliographie}
+	\bibliography{./references}
+
+\end{document}

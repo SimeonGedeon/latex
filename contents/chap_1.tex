@@ -1,0 +1,385 @@
+\chapter{Concepts théoriques et revue de littérature}\label{Chap:concept_theorique_revue}
+
+\section{Introduction}
+
+Face à la croissance rapide de la population et à l’intensification du trafic routier dans les grandes villes du monde, la régulation efficace de la circulation représente un défi majeur. En République Démocratique du Congo, particulièrement à Kinshasa, la signalisation à temps fixe, qui entraîne des embouteillages quotidiens, et le manque d’adaptation des carrefours constituent un problème préoccupant.
+
+Historiquement, la gestion du trafic routier s’est appuyée sur des feux tricolores à cycle fixe, souvent contrôlés par des minuteries électromécaniques. Ces systèmes, bien que simples à installer et à maintenir, fonctionnent de manière rigide : ils attribuent une durée prédéfinie à chaque voie, sans tenir compte du volume réel de trafic. Leur manque de flexibilité provoque des files d’attente inutiles, une mauvaise répartition de la circulation, et accroît la congestion urbaine.
+
+Des évolutions ont été apportées avec l’introduction de systèmes semi-adaptatifs, qui utilisent des capteurs physiques pour ajuster les cycles en fonction de la densité observée. Cependant, ces dispositifs nécessitent des infrastructures coûteuses et restent difficilement accessibles dans de nombreux contextes africains.
+
+Dans ce cadre, les Systèmes de Transport Intelligents (STI) apparaissent comme une réponse innovante et prometteuse. En intégrant des technologies telles que l’intelligence artificielle, la vision par ordinateur et les capteurs embarqués, ils permettent une gestion dynamique du trafic, adaptée aux conditions réelles de la circulation routière et aux contraintes locales.
+
+Ce chapitre vise à établir les bases théoriques, technologiques et scientifiques nécessaires à la compréhension du système proposé. Il présente d’abord les concepts liés à la mobilité urbaine et aux STI, ainsi que leurs composantes clés. La section suivante introduit les principes de l’intelligence artificielle et de la vision par ordinateur, qui constituent le cœur du système développé. Enfin, une revue critique des systèmes existants et des travaux antérieurs permettra de situer le projet dans son environnement scientifique et technologique, avant de le contextualiser dans la situation spécifique de la ville de Kinshasa.
+
+
+\section{Limites des systèmes de signalisation classique}
+
+La mobilité urbaine est aujourd'hui un enjeu central dans les grandes villes africaines. Kinshasa en est un exemple parlant : aux heures de pointe, les routes se transforment en de longues files de véhicules à l’arrêt. Motos, taxis, bus et voitures particulières s’y entassent, rivalisant pour un espace devenu trop étroit face à la croissance rapide du nombre d’usagers.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.80\textwidth]{images/embouteillage_boulevard.jpg}
+	\caption{Embouteillage aux heures de pointe à Kinshasa \cite{RadioOkapi2024Embouteillage}}
+	\label{fig:kinshasa_congestion}
+\end{figure}
+
+Ce problème n’est pas seulement lié au volume de circulation, mais aussi à un manque d’organisation, à des infrastructures vieillissantes et à des systèmes de signalisation peu adaptés à la réalité actuelle. Les feux tricolores à cycle fixe, encore largement utilisés, ne tiennent pas compte du flux réel de véhicules sur chaque voie. Résultat : des congestions inutiles, une perte de temps considérable pour les usagers, et une augmentation des émissions polluantes dues aux véhicules à l’arrêt.
+
+\subsection{Fonctionnement des systèmes classiques}
+
+Dans leur fonctionnement habituel, les feux de circulation sont basés sur un cycle fixe. Cela signifie que chaque voie reçoit le feu vert pour une durée déterminée, indépendamment du nombre de véhicules réellement présents.
+
+Un système classique de feux tricolores est composé de plusieurs éléments clés :
+
+\begin{itemize}
+	\item \textbf{LEDs de signalisation} : elles permettent d’afficher les trois couleurs (rouge, orange, vert), chacune ayant une signification claire.
+	\item \textbf{Contrôleur de régulation} : c’est un dispositif électronique programmé pour gérer la durée d’allumage de chaque couleur selon un cycle défini à l’avance.
+\end{itemize}
+
+Chaque couleur a une fonction bien précise :
+\begin{itemize}
+	\item \textbf{Rouge} : impose un arrêt obligatoire.
+	\item \textbf{Orange (jaune)} : prévient les conducteurs d’un changement imminent ; ils doivent s’arrêter s’ils le peuvent en toute sécurité.
+	\item \textbf{Vert} : autorise la circulation sur la voie concernée.
+\end{itemize}
+
+La figure~\ref{fig:feux_couleurs} montre un exemple typique de feux tricolores en service à Kinshasa, installés à la Place Mandela. Ils fonctionnent encore selon un cycle fixe, sans tenir compte du trafic réel.
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.65\textwidth]{images/feux_tricolores.jpg}
+	\caption{Feux tricolores traditionnels à Kinshasa}
+	\label{fig:feux_couleurs}
+\end{figure}
+
+Bien que ces systèmes aient longtemps servi, ils montrent aujourd’hui leurs limites. Ils ne tiennent pas compte de la réalité du moment : une voie vide peut garder le vert, tandis qu’une voie saturée attend inutilement. Ce manque d’adaptabilité entraîne un gaspillage de temps, d’énergie, et augmente l’irritation des conducteurs.
+
+Face à cette réalité, l'introduction de systèmes intelligents devient important pour répondre aux besoins de mobilité modernes.
+
+\section{Système de Transport Intelligent (STI)}
+
+\subsection*{Définition de STI}
+Selon la Commission Européenne, les Systèmes de Transport Intelligents (STI) désignent des applications avancées qui visent à offrir des services innovants dans la gestion du trafic et des transports, afin d’améliorer la sécurité, la coordination et l’efficacité des réseaux de transport~\cite{europeancommission2024}.
+
+Ils reposent sur l'intégration de capteurs, d'algorithmes d'intelligence artificielle, de communications sans fil et de systèmes automatisés pour surveiller, analyser et réguler les flux de circulation en temps réel.
+
+\subsection{Objectifs et avantages des Systèmes de Transport Intelligents (STI)}
+
+Les STI présentent des objectifs associés à leurs avantages :
+
+\begin{itemize}
+	\item \textbf{Fluidité du trafic} : en adaptant la régulation des feux à la densité réelle du trafic, les STI permettent de réduire les temps d'attente aux intersections, améliorant ainsi la circulation générale.
+	
+	\item \textbf{Sécurité routière} : l’intégration de caméras et de systèmes de vision permet la détection en temps réel des comportements à risque, tels que les franchissements interdits ou les embouteillages critiques, renforçant la prévention des accidents.
+	
+	\item \textbf{Réduction des embouteillages} : une meilleure synchronisation des carrefours et une adaptation dynamique des cycles des feux tricolores contribuent à éviter la saturation des voies principales, notamment aux heures de pointe.
+	
+	\item \textbf{Diminution des émissions de ${CO}_2$} : en fluidifiant les flux, les STI réduisent les phases prolongées d’arrêt des véhicules et donc leur consommation énergétique et leurs rejets polluants.
+	
+	\item \textbf{Adaptation aux réalités locales} : contrairement aux systèmes fixes, les STI proposés dans ce mémoire tiennent compte des spécificités du terrain. Ils peuvent s’adapter aux irrégularités du trafic observé à Kinshasa, influencé par des facteurs culturels, sociaux ou événementiels.
+\end{itemize}
+
+\subsection{Composants clés des STI} Les Systèmes de Transport Intelligents (STI) reposent sur plusieurs composants clés qui travaillent ensemble pour améliorer la gestion du trafic, renforcer la sécurité routière et accroître l’efficacité des transports. Parmi ces composants, on distingue :
+
+\begin{itemize}
+	\item \textbf{Les capteurs} : ils permettent de détecter en temps réel la présence des véhicules, la densité du trafic, la vitesse ou même les conditions météorologiques. Ils peuvent être installés sur les routes, les feux ou intégrés dans des caméras.
+	
+	\item \textbf{Les systèmes de communication} : ils assurent le transfert des données recueillies par les capteurs vers les unités de traitement. Ces communications se font souvent par réseau sans fil (Wi-Fi, 4G, LoRa) ou par fibre optique, selon l’environnement.
+	
+	\item \textbf{Les centres de contrôle} : ce sont les unités où les données sont analysées pour produire des décisions adaptées. Cela peut être un serveur distant ou un ordinateur embarqué dans le système. Les centres de contrôle peuvent aussi coordonner plusieurs intersections en même temps.
+	
+	\item \textbf{Les algorithmes d’intelligence artificielle} : ils permettent de traiter les données recueillies et de prendre des décisions en fonction des flux observés. Par exemple, un algorithme peut décider d’augmenter le temps vert sur une voie très dense ou de déclencher un feu prioritaire pour les ambulances.
+	
+	\item \textbf{Les dispositifs d’action} : ce sont les feux de signalisation, les panneaux dynamiques ou tout autre système qui applique les décisions prises par le centre de contrôle, visibles directement par les usagers.
+\end{itemize}
+
+\begin{table}[H]
+	\centering
+	\caption{Résumé des composants clés des STI}
+	\begin{tabular}{|p{3cm}|p{9cm}|}
+		\hline
+		\textbf{Composant} & \textbf{Rôle principal} \\
+		\hline
+		Capteurs & Détectent les véhicules, la densité du trafic, ou les conditions routières \\
+		\hline
+		Systèmes de communication & Transmettent les données vers les unités de traitement (Wi-Fi, 4G, LoRa…) \\
+		\hline
+		Centre de contrôle & Analyse les données et prend des décisions en temps réel \\
+		\hline
+		Algorithmes d’IA & Traitent les données et ajustent les paramètres du trafic \\
+		\hline
+		Dispositifs d’action & Appliquent les décisions (feux, panneaux dynamiques, signalisation) \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Ces composants, une fois interconnectés, permettent de réguler le trafic de manière dynamique grâce à des technologies comme l’intelligence artificielle et la vision par ordinateur. En analysant en temps réel les flux via des caméras, les STI ajustent automatiquement les feux selon la densité observée.
+
+\subsection{Exemple des villes intelligentes et gestion avancées des carrefours}
+La mise en œuvre de technologies intelligentes pour améliorer la gestion du trafic urbain est une tendance croissante dans de nombreuses villes à travers le monde. Plusieurs villes dites « intelligentes » ont déjà adopté des solutions innovantes pour fluidifier la circulation, notamment au niveau des carrefours, en combinant capteurs, intelligence artificielle, analyse de données et systèmes de communication en temps réel.
+
+\subsubsection{Barcelone (Espagne)}
+
+Barcelone est l’une des pionnières en matière de ville intelligente. La ville utilise une plateforme ouverte appelée Sentilo \citep{barcelone2016sentilo}, qui intègre des données issues de capteurs routiers, de caméras et d'autres dispositifs IoT. Grâce à cette plateforme, les feux de signalisation peuvent être ajustés dynamiquement selon la densité du trafic détectée en temps réel, réduisant ainsi les embouteillages au niveau des intersections.
+
+\subsubsection{Singapour}
+
+Singapour est souvent citée comme un modèle de ville intelligente en Asie. Le pays utilise le système SCATS (Sydney Coordinated Adaptive Traffic System) \citep{singapore2018scats}, un système adaptatif de gestion des feux basé sur l’intelligence artificielle. Grâce aux caméras intelligentes et à la détection en temps réel, les cycles de signalisation sont ajustés automatiquement selon les conditions de circulation. Cette gestion fine des carrefours permet d’optimiser la fluidité du trafic, tout en réduisant les temps d’attente.
+
+\subsubsection{Amsterdam (Pays-Bas)}
+
+La ville d’Amsterdam met l’accent sur la mobilité durable. Elle utilise des données ouvertes et des systèmes de détection pour prioriser certains modes de transport, comme les vélos ou les transports publics, au niveau des intersections. Les feux intelligents y sont configurés pour accorder la priorité à ces modes de transport \citep{amsterdam2015smart}, contribuant à une circulation plus fluide et plus respectueuse de l’environnement.
+
+\subsubsection{Dubaï (Émirats Arabes Unis)}
+
+Dubaï a mis en place des systèmes de surveillance avancés qui s’appuient sur la vision par ordinateur et l’analyse vidéo à base d’IA. Les carrefours sont équipés de capteurs et de caméras capables de détecter automatiquement les infractions, les embouteillages ou les comportements à risque \citep{dubai2020ai}. Ces informations sont ensuite transmises à un centre de contrôle qui ajuste les cycles de feux en conséquence.
+
+\subsubsection{Toronto (Canada)}
+
+Toronto a lancé un projet pilote appelé Smart Traffic Signal Pilot \citep{toronto2019smarttraffic}, qui utilise l’intelligence artificielle pour adapter les feux de signalisation à la demande en temps réel. Ce système analyse les comportements des véhicules et ajuste automatiquement la durée des feux en fonction de la densité de trafic. L’objectif est d’améliorer la fluidité du trafic tout en réduisant les émissions de $CO_2$. 
+
+Le tableau \ref{tab:villes-intelligentes} présente le résumé des solutions technologiques adoptées dans les villes citées.
+
+\begin{table}[H]
+	\centering
+	
+	\begin{tabular}{|p{3cm}|p{4cm}|p{7cm}|}
+		\hline
+		\textbf{Ville} & \textbf{Technologie utilisée} & \textbf{Solutions proposer} \\
+		\hline
+		Barcelone & Plateforme Sentilo, capteurs IoT & Ajustement dynamique des feux selon les données temps réel \\
+		\hline
+		Singapour & SCATS, IA, caméras intelligentes & Système adaptatif qui modifie les cycles des feux en fonction du trafic \\
+		\hline
+		Amsterdam & Données ouvertes, détection vélo/transports & Priorisation des transports durables aux intersections \\
+		\hline
+		Dubaï & Vision par ordinateur, analyse vidéo IA & Détection automatique des infractions et adaptation du trafic \\
+		\hline
+		Toronto & Smart Traffic Signal Pilot, IA & Feux intelligents adaptant leur durée selon le comportement des véhicules \\
+		\hline
+	\end{tabular}
+	\caption{Exemples de villes intelligentes et leurs solutions de gestion des carrefours}
+	\label{tab:villes-intelligentes}
+\end{table}
+
+
+\section{Intelligence artificielle et la vision par ordinateur}
+
+L’évolution des machines et des ordinateurs a profondément transformé notre quotidien en automatisant de nombreuses tâches dans presque tous les domaines. Cependant, malgré leur puissance de calcul, les ordinateurs traditionnels restent limités : ils ne perçoivent pas leur environnement, ne reconnaissent pas d’objets visuellement, et ne prennent pas de décisions autonomes comme le ferait un humain.
+
+C’est là qu’interviennent l’intelligence artificielle (IA) et la vision par ordinateur (VO), deux domaines qui ont connu des avancées majeures ces dernières années. L’intelligence artificielle regroupe les méthodes et algorithmes permettant aux machines d’imiter certaines fonctions cognitives humaines telles que l’apprentissage, le raisonnement ou la prise de décision, souvent en s’appuyant sur l’analyse de grandes quantités de données.
+
+La vision par ordinateur, branche spécialisée de l’IA, permet aux machines d’interpréter des images ou des vidéos, d’extraire des informations pertinentes et d’agir en conséquence. Elle donne aux systèmes la capacité de “voir” leur environnement à travers des capteurs visuels, comme les caméras, et d’y répondre intelligemment.
+
+En combinant ces deux approches, il devient possible de concevoir des systèmes capables de percevoir, comprendre et réagir à leur environnement. Dans le cadre de ce mémoire, elles sont utilisées pour concevoir des carrefours adaptatifs qui ajustent automatiquement les feux de signalisation en fonction de la densité du trafic observée en temps réel.
+
+\subsection{Concepts fondamentaux de l'intelligence artificielle}
+
+\subsubsection{Définition et domaines de l'IA:}
+L’intelligence artificielle (IA) est une branche de l’informatique qui vise à créer des machines capables de simuler l’intelligence humaine. Selon \textit{John McCarthy}, considéré comme le père de l’intelligence artificielle, il s'agit de :
+
+\begin{quote}
+	« La science et l’ingénierie de la fabrication de machines intelligentes, en particulier de programmes informatiques intelligents. »
+\end{quote}
+
+L’\textit{Encyclopédie Britannica \citep{EncyclopedieBritanique}} définit quant à elle l’IA comme :
+
+\begin{quote}
+	« La capacité d’un ordinateur numérique ou d’un robot contrôlé par ordinateur à effectuer des tâches généralement associées à des êtres intelligents. »
+\end{quote}
+
+Au-delà de ses définitions conceptuelles, l’intelligence artificielle regroupe un ensemble de techniques qui lui permettent d’opérer dans des contextes variés, allant de la reconnaissance vocale à la régulation du trafic routier. Ces approches, parfois complémentaires, forment les fondations pratiques de nombreux systèmes intelligents.
+
+Les principales approches incluent notamment :
+
+\begin{itemize}
+	\item \textbf{L’apprentissage automatique (\textit{Machine Learning})} : permet aux machines d’apprendre à partir des données sans être explicitement programmées.
+	\item \textbf{L’apprentissage profond (\textit{Deep Learning})} : repose sur des réseaux de neurones multicouches capables d’extraire des informations complexes à partir de grandes quantités de données.
+	\item \textbf{Le traitement du langage naturel (\textit{Natural Language Processing, NLP})} : permet aux machines de comprendre et de générer du langage humain.
+	\item \textbf{La vision par ordinateur (\textit{Computer Vision})} : spécialité de l’IA qui donne aux machines la capacité d’interpréter des images ou des vidéos, très utilisée dans la gestion du trafic.
+	\item \textbf{Les systèmes multi-agents} : modélisent des environnements complexes où plusieurs entités intelligentes interagissent, comme dans la coordination de plusieurs carrefours.
+\end{itemize}
+
+
+\subsection*{Les différents types d’apprentissage}
+
+Dans le domaine de l’apprentissage automatique et de l’apprentissage profond, plusieurs types d’apprentissage sont utilisés. Chacun présente des caractéristiques propres, mais ils ont tous pour but de permettre aux machines d’apprendre à partir des données.
+
+\paragraph{Apprentissage supervisé : }On parle d’apprentissage supervisé lorsque les données d’entraînement sont étiquetées : chaque exemple est composé d’une entrée xx et de la sortie attendue yy.
+
+\begin{center}
+	\textit{On cherche une fonction \( f \) telle que :} \quad \( f(x) \approx y \)
+\end{center}
+
+Le but est d'apprendre cette fonction \( f \) à partir d’un ensemble d’exemples pour qu’elle puisse prédire la sortie \( y \) pour de nouvelles données jamais vues. \\
+
+\textbf{Deux grandes étapes} :
+
+\begin{enumerate}
+	\item \textbf{Entraînement} : le modèle apprend à partir d’un ensemble de données \( (x_i, y_i) \) dont les résultats sont connus ;
+	\item \textbf{Prédiction} : il peut ensuite estimer \( \hat{y} = f(x) \) pour une nouvelle donnée \( x \).
+\end{enumerate}
+
+\noindent Par exemple, dans le cadre de la circulation routière, un modèle peut prédire l’état du trafic pour les prochains jours en se basant sur des données historiques.
+
+Les algorithmes supervisés peuvent être classés en trois catégories :
+\begin{itemize}
+	\item \textbf{Régression} : prédire une valeur continue (ex. : temps d’attente à un feu rouge) ;
+	\item \textbf{Classification} : prédire une catégorie ou une classe (ex. : fluide / encombré) ;
+	\item \textbf{Recommandation} : suggérer des choix pertinents (ex. : itinéraires optimaux).
+\end{itemize}
+
+\paragraph{Apprentissage non supervisé :}
+L’apprentissage non supervisé intervient lorsque les données utilisées ne sont pas étiquetées, c’est-à-dire qu’elles ne possèdent pas de classes ou de sorties connues à l’avance. Le système doit alors découvrir de lui-même la structure cachée et les relations sous-jacentes dans les données, sans intervention humaine directe.
+
+Dans ce contexte, l’algorithme regroupe les données en fonction de leurs similarités, une tâche connue sous le nom de \textit{clustering} en anglais. Mathématiquement, il s’agit d’observer des occurrences d’un vecteur $\mathbf{x}$ et d’apprendre la distribution de probabilité $p(x)$ associée à ces données. \\
+
+Les principaux types d’algorithmes non supervisés sont :
+\begin{itemize}
+	\item \textbf{Les algorithmes de regroupement (clustering)} : tels que les méthodes hiérarchiques, les méthodes par centroïdes (ex. : k-means) ou encore les méthodes basées sur la densité (ex. : DBSCAN) ;
+	\item \textbf{Les algorithmes de réduction de dimension} : comme l’Analyse en Composantes Principales (ACP), qui permettent de simplifier les données tout en conservant leur essence.
+\end{itemize}
+
+\paragraph{Apprentissage par renforcement :}
+
+L’apprentissage par renforcement repose sur l’interaction entre un agent et son environnement. Ce dernier apprend à prendre des décisions en fonction des récompenses ou des pénalités reçues après chaque action, selon un processus similaire à celui observé chez un enfant qui explore, teste et ajuste ses comportements en fonction des conséquences.
+
+Yann LeCun, dans ses travaux sur les modèles du monde, souligne cette dynamique exploratoire de l’intelligence artificielle, affirmant que : 
+\begin{quote}
+	« Le comportement intelligent émerge lorsqu’un agent apprend à prédire et à planifier ses actions en interaction avec un environnement complexe, un peu comme le fait un enfant. »~\citep{Matsuo2022DeepRLWorldModels}
+\end{quote}
+
+Ces différents types d'apprentissage offrent des stratégies variées pour faire évoluer les performances d'un système intelligent en fonction du contexte d'utilisation. Toutefois, face à des volumes massifs de données et à des environnements visuels complexes comme ceux rencontrés dans la régulation du trafic urbain, l’apprentissage profond s’est imposé comme une approche particulièrement efficace. C’est ce que nous allons examiner dans la section suivante.
+
+
+\subsection*{Apprentissage profond (Deep Learning)} \label{deeplearning}
+
+L’apprentissage profond, ou \textit{Deep Learning}, est une sous-branche de l’apprentissage automatique qui repose sur l’utilisation de réseaux de neurones artificiels à plusieurs couches. Ces réseaux s’inspirent du fonctionnement du cerveau humain et permettent aux machines d’apprendre de manière autonome à partir de grandes quantités de données.
+
+Chaque couche d’un réseau de neurones transforme les données reçues de la couche précédente pour en extraire des caractéristiques de plus en plus abstraites. Cela permet, par exemple, de détecter des objets, des visages ou des comportements à partir d’images.
+
+Un exemple célèbre d’algorithme de Deep Learning est \textbf{YOLO} (\textit{You Only Look Once}), utilisé pour la détection d’objets en temps réel. Cet algorithme traite l’image en une seule passe pour identifier et localiser plusieurs objets à la fois, avec une grande rapidité.
+
+Dans le cadre de la gestion intelligente des carrefours, l’apprentissage profond permet d’optimiser la circulation en temps réel en adaptant les feux tricolores en fonction du flux de véhicules détecté par des caméras connectées.
+
+Ces types d’apprentissage représentent les principales manières dont les modèles d’IA apprennent à partir de données. Chacun offre des mécanismes distincts adaptés à différents contextes d’application.
+
+\subsection{Réseaux de neurones convolutifs (CNN)} \label{CNN}
+\textbf{Définition :} Les réseaux de neurones artificiels sont des systèmes inspirés du fonctionnement du cerveau humain. Ils sont conçus pour apprendre à partir de données et résoudre des problèmes complexes comme la reconnaissance d'images ou la traduction automatique. \cite{Goodfellow2016DeepLearning}
+%Images ici
+Les réseaux de neurones convolutifs, appelés aussi \textit{CNN (Convolutional Neural Networks)}, sont un type spécial de réseaux de neurones utilisé principalement pour analyser des images. Ils permettent à un ordinateur de reconnaître des objets, des visages, ou des mouvements dans une image ou une vidéo.
+
+Un CNN est composé de plusieurs couches, chacune ayant un rôle bien précis :
+
+\begin{itemize}
+	\item \textbf{Couche de convolution :} Elle applique un petit filtre sur l’image pour détecter des détails comme des bords, des formes ou des textures. Ce filtre glisse sur toute l’image et capte les informations importantes.
+	
+	\item \textbf{Couche de pooling (ou sous-échantillonnage) :} Elle permet de réduire la taille de l’image tout en gardant les informations les plus utiles. Cela rend le traitement plus rapide et plus efficace, tout en évitant que le réseau apprenne des détails inutiles.
+\end{itemize}
+
+Le schéma suivant illustre le rôle complémentaire des couches de convolution et de pooling dans l’extraction et la simplification des caractéristiques visuelles d’une image.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{images/architecture_cnn_les-couches-principales.jpg}
+    \caption{Illustration des couches convolutionnelles et de pooling dans un réseau de neurones convolutif.}
+	\label{fig:cnn_layers}
+\end{figure}
+
+
+\subsubsection{Les fonctions d’activation}
+Dans un réseau de neurones, les fonctions d’activation permettent d’ajouter une certaine souplesse. Elles aident le réseau à mieux comprendre les données, surtout quand les relations sont complexes. Parmi ces fonctions les plus utilisées sont :
+
+\begin{itemize}
+	\item \textbf{Fonction sigmoïde :} définie par
+	\[
+	f(x) = \frac{1}{1 + e^{-x}}
+	\]
+	Elle transforme les nombres en une valeur entre 0 et 1. Elle est souvent utilisée pour exprimer une probabilité, par exemple : "y a-t-il un objet ou pas ?"
+	
+	\item \textbf{Fonction ReLU (Rectified Linear Unit) :} définie par
+	\[
+	f(x) = \max(0, x)
+	\]
+	Elle remplace toutes les valeurs négatives par zéro. Elle est simple, rapide et très utilisée dans les réseaux de neurones modernes.
+	
+	\item \textbf{Fonction tangente hyperbolique ($\tanh$) :} définie par
+	\[
+	f(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}
+	\]
+	Elle donne des valeurs entre -1 et 1. Elle est utile quand on veut que la sortie soit équilibrée autour de zéro.
+\end{itemize}
+
+Parmi les différentes architectures basées sur les réseaux convolutifs, YOLO (\textit{You Only Look Once}) s’impose comme une solution particulièrement adaptée à la détection d’objets en temps réel.
+
+\subsection{La vision par ordinateur et son rôle dans la gestion des carrefours intelligents}
+
+\subsubsection{Définition et fonctionnement}
+
+Selon \cite{ibm_computervision}, la vision par ordinateur est un domaine de l’intelligence artificielle (IA) qui utilise le machine learning et les réseaux de neurones pour permettre aux ordinateurs de comprendre, analyser et extraire des informations significatives à partir d’images numériques, de vidéos ou d'autres types de données visuelles.
+
+Ces systèmes peuvent ensuite prendre des décisions ou recommander des actions appropriées, notamment dans des contextes où des anomalies sont détectées.
+%Image ci
+Il s’agit d’une discipline qui cherche à reproduire la manière dont les humains perçoivent et interprètent le monde visuellement. Dans le contexte des carrefours, l’objectif est de permettre aux machines de reconnaître des objets (véhicules, piétons, cyclistes) et d’agir en conséquence pour améliorer la fluidité et la sécurité de la circulation.
+
+Le fonctionnement repose sur l’analyse d’images en temps réel, l’apprentissage automatique et des architectures de réseaux comme les CNN (\ref{CNN}), qui permettent d’identifier et de classifier les objets visuellement perçus.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.40\textwidth]{images/bus.jpg}
+	\caption{Exemple de classification visuelle \citep{ultralytics}}
+	\label{fig:Yolo_detectiobn}
+\end{figure}
+
+\subsection{Tâches clés dans les systèmes de carrefours intelligents}
+
+Dans la gestion des intersections urbaines, la vision par ordinateur permet d’effectuer plusieurs opérations essentielles :
+
+	\paragraph{Détection et classification d’objets} : cette tâche consiste à reconnaître automatiquement les entités présentes dans une image, telles que les véhicules, les piétons ou les cyclistes. Par exemple, à une intersection de Kinshasa, une caméra connectée peut identifier qu’il y a trois voitures, deux motos et un piéton en attente, en les encadrant par des boîtes délimitant leur position, puis en attribuant à chacun une étiquette descriptive. Cela permet au système de prioriser les voies les plus encombrées.
+	
+	\paragraph{Suivi et prédiction des trajectoires} : après avoir détecté un objet, le système analyse sa vitesse, sa direction et ses mouvements pour anticiper son comportement. À titre illustratif, si un taxi s’approche rapidement d’un carrefour, le système peut prévoir qu’il va le traverser sans marquer l’arrêt, ce qui peut déclencher une alerte ou un ajustement des feux pour éviter un conflit avec des piétons.
+	
+	\paragraph{Analyse du flux routier} : en comptabilisant les objets détectés sur chaque voie, le système évalue la densité du trafic. Par exemple, si une file comporte dix véhicules et l’autre seulement deux, le feu vert peut être maintenu plus longtemps sur la voie la plus chargée. Ce rééquilibrage dynamique contribue à réduire les temps d’attente inutiles et à fluidifier la circulation.
+	
+	\paragraph{Reconnaissance de la signalisation} : le système utilise la vision par ordinateur pour interpréter les éléments de signalisation — feux tricolores, panneaux stop, passages piétons. Dans un environnement urbain complexe, cela permet par exemple de détecter un panneau de priorité temporaire placé en raison de travaux et de modifier les temps de passage automatiquement, sans intervention humaine.
+
+
+
+\subsection{Algorithmes de détection adaptés aux STI}
+
+Les réseaux des neurones convolutifs (CNN) permettent une extraction automatique des caractéristiques visuelles telles que les contours, formes ou textures. Plusieurs architectures ont été développées pour la détection et la classification en temps réel :
+
+\begin{itemize}
+	\item \textbf{YOLOv4 (You Only Look Once)} : rapide et adapté au traitement embarqué, utilisé dans ce mémoire pour détecter les objets dans les intersections ;
+	\item \textbf{SSD (Single Shot MultiBox Detector)} : compromis entre précision et rapidité ;
+\end{itemize}
+
+La vision par ordinateur étant au cœur des systèmes de détection intelligents comme YOLOv5 et SSD, il est essentiel d’examiner les travaux scientifiques qui ont balisé ce champ. La revue de littérature qui suit permettra de situer cette étude dans son contexte technologique et d’en identifier les contributions clés, les limites et les perspectives d’évolution.
+
+\section{Revue de littérature}\label{Sect:revue_litterature}
+
+Plusieurs travaux ont été menés sur la régulation du trafic aux intersections, chacun apportant des perspectives complémentaires selon les contextes technologiques et géographiques.
+
+\bigskip
+
+Dans \cite{Cowan1981FixedCycle}, l’auteur propose une modélisation stochastique des intersections régulées par des feux tricolores à cycle fixe. Il met en évidence les limites de cette approche, notamment en cas de flux asymétrique : mauvaise répartition du temps de passage, accumulation de véhicules durant les phases vertes, et augmentation du temps d’attente moyen. Ces constats appuient l’idée que les systèmes classiques, bien qu’opérationnels, manquent de réactivité face aux variations du trafic.
+
+Une application locale de cette approche traditionnelle est illustrée par le robot roulage développé en 2013 par l’entreprise \textit{Women's Technology} à Kinshasa. Est un dispositif mécanique muni des bras motorisés, des LEDs et ayant une taille imposant adapté pour être visible par les usagers. Malgré son apparence, son fonctionnement repose sur un cycle prédéfini ce qui se traduit à un système statique.
+
+\bigskip
+
+Dans \cite{Davies2020SCOOT}, les auteurs présentent le système SCOOT (Split Cycle Offset Optimization Technique), un exemple de régulation semi-adaptative très répandu en Europe. Ce système repose sur des capteurs inductifs insérés dans la chaussée, qui mesurent en continu la densité et la vitesse des véhicules. Les données alimentent un algorithme centralisé qui optimise trois paramètres : la durée totale du cycle, la répartition du temps vert entre les voies, et le décalage entre carrefours. Bien que performant (réduction des délais moyens entre 12 et 20 \%), ce système exige une infrastructure lourde, peu accessible pour les villes africaines à faible niveau d’équipement.
+
+\bigskip
+
+Dans \cite{Abdulhamid2020RaspberryVision}, les auteurs proposent une solution embarquée à bas coût utilisant un Raspberry Pi et la bibliothèque OpenCV. Leur système de vision par ordinateur atteint une précision de détection de 90,2 \% pour le comptage d’objets. Ils démontrent la faisabilité d’une régulation locale avec des ressources limitées, en utilisant des techniques classiques comme la segmentation et les contours. Néanmoins, le système reste limité à des règles de traitement simples.
+
+\bigskip
+
+Contrairement à cette dernière approche, le système proposé dans ce mémoire s’appuie sur des modèles avancés d’intelligence artificielle comme YOLOv4, capables de combiner détection, classification et prise de décision embarquée. Cela permet une régulation dynamique fondée sur la vision réelle du trafic, ouvrant la voie à des infrastructures intelligentes adaptées aux réalités urbaines de Kinshasa.
+
+\bigskip
+
+Le chapitre suivant présente l’architecture générale du système développé, en s’appuyant sur les technologies analysées ici et leur adaptation au contexte local.

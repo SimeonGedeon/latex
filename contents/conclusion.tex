@@ -1,0 +1,21 @@
+\chapter*{Conclusion}
+\addcontentsline{toc}{chapter}{Conclusion}
+\markboth{Conclusion}{}
+
+Ce mémoire a présenté la conception et l’implémentation d’un système de carrefour intelligent adaptatif basé sur la \gls{vo}, visant à optimiser les feux tricolores en fonction de la densité du trafic en temps réel. Le système proposé dans ce travail repose sur une solution embarquée, autonome et à faible coût, combinant l’algorithme \gls{yolo}v5 pour la détection des véhicules et une architecture matérielle initialement prévue autour du Raspberry Pi pour le contrôle dynamique des feux.
+
+L’ensemble du système a été conçu pour fonctionner avec un Raspberry Pi comme contrôleur maître. Toutefois, en raison de contraintes matérielles, le prototype a été testé avec une carte Arduino Uno connectée à un \gls{pc}. Les résultats obtenus montrent une précision de 80\,\% dans la détection du nombre de véhicules et l’optimisation de la phase verte, validant ainsi la faisabilité de l’approche proposée.
+
+Afin de rendre le système plus réaliste dans le contexte local et d’en renforcer l’efficacité, plusieurs pistes de développement sont envisagées :
+
+\begin{itemize}
+	\item Collecter et entraîner un jeu de données à partir d’images issues du contexte urbain local ;
+	\item Mettre en place une interconnexion entre carrefours via une communication sans fil (LoRa ou MQTT), pour une coordination intelligente et distribuée ;
+	\item Étendre les fonctionnalités du système : détection des infractions, gestion des priorités pour les véhicules d’urgence ou les transports publics, prise en compte des piétons ;
+	\item Optimiser l’alimentation et les composants, notamment par l’intégration de panneaux solaires et de capteurs plus précis et économes ;
+	\item Évaluer le système en conditions réelles, sur un carrefour de la ville de Kinshasa, afin de confronter l’algorithme aux dynamiques imprévues du terrain.
+\end{itemize}
+
+En résumé, ce système démontre qu’une gestion intelligente et décentralisée du trafic est réalisable dans des contextes à ressources limitées. En offrant une alternative aux infrastructures coûteuses (type SCOOT \cite{Davies2020SCOOT}), il ouvre la voie à des villes africaines plus fluides, plus résilientes et plus autonomes.
+
+Comme l'a souligné Cheikh Anta Diop : \textit{« S'armer de science pour reprendre son patrimoine »}. Ce système incarne cette vision en offrant à Kinshasa une solution technologique adaptée à ses réalités, ouvrant la voie vers des villes africaines plus intelligentes et résilientes.

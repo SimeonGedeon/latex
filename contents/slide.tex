@@ -1,0 +1,216 @@
+\documentclass[10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{whale}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath}
+
+% Couleurs personnalisées
+\definecolor{unikinblue}{RGB}{15,76,129}
+\definecolor{unikingreen}{RGB}{76,175,80}
+\setbeamercolor{palette primary}{bg=unikinblue,fg=white}
+\setbeamercolor{palette secondary}{bg=unikinblue!80!black,fg=white}
+\setbeamercolor{palette tertiary}{bg=unikingreen,fg=white}
+\setbeamercolor{structure}{fg=unikinblue}
+\setbeamercolor{title}{fg=unikinblue}
+\setbeamercolor{frametitle}{fg=unikinblue}
+
+% Police
+\usepackage{opensans}
+\usepackage{montserrat}
+\renewcommand{\familydefault}{\sfdefault}
+\setbeamerfont{title}{size=\Large, series=\bfseries, family=\fontfamily{montserrat}\selectfont}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries, family=\fontfamily{montserrat}\selectfont}
+
+\title{Gestion de carrefour intelligent à Kinshasa}
+\subtitle{Système adaptatif basé sur la vision par ordinateur}
+\author{Kimbungu Siméon Gédéon}
+\institute{Université de Kinshasa \\ Faculté des Sciences et Technologies}
+\date{Année Universitaire 2023-2024}
+
+\begin{document}
+	
+	\begin{frame}
+		\titlepage
+		\begin{center}
+			\includegraphics[height=1cm]{../logo.png} % Remplacer par votre logo
+		\end{center}
+	\end{frame}
+	
+	% Slide 1: Problématique
+	\begin{frame}{Problématique}
+		\begin{columns}[T]
+			\begin{column}{0.5\textwidth}
+				\begin{block}{Contexte urbain}
+					\begin{itemize}
+						\item Kinshasa: 15M+ habitants
+						\item Croissance démographique rapide
+						\item Infrastructure routière saturée
+					\end{itemize}
+				\end{block}
+				
+				\begin{block}{Limites des systèmes actuels}
+					\begin{itemize}
+						\item Feux à cycles fixes
+						\item Temps d'attente injustifiés
+						\item Consommation excessive de carburant
+						\item Pollution accrue (CO\textsubscript{2}, particules)
+					\end{itemize}
+				\end{block}
+			\end{column}
+			
+			\begin{column}{0.5\textwidth}
+				\begin{figure}
+					\includegraphics[width=\textwidth]{../images/detection.jpg} % Fig. 1.1 du mémoire
+					\caption{Embouteillage aux heures de pointe à Kinshasa (p. 14)}
+				\end{figure}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% Slide 2: Solution proposée
+	\begin{frame}{Solution proposée: Architecture technique}
+		\begin{columns}[T]
+			\begin{column}{0.5\textwidth}
+				\begin{block}{Composants clés}
+					\begin{itemize}
+						\item \textbf{YOLOv5} pour la détection
+						\item \textbf{Raspberry Pi 4B} (4GB RAM)
+						\item \textbf{Arduino Uno} pour contrôle
+						\item \textbf{OpenCV} pour traitement vidéo
+					\end{itemize}
+				\end{block}
+				
+				\begin{block}{Performances}
+					\begin{itemize}
+						\item Précision: 89\% (F1-score)
+						\item Latence: < 100 ms/image
+						\item Coût: < 100\$/carrefour
+					\end{itemize}
+				\end{block}
+			\end{column}
+			
+			\begin{column}{0.5\textwidth}
+				\begin{figure}
+					\includegraphics[width=0.9\textwidth]{../images/architecture_du_système.png} % Fig. 2.1 du mémoire
+					\caption{Architecture générale du système (p. 23)}
+				\end{figure}
+				
+				\vspace{0.5cm}
+				Formule de régulation:
+				\[
+				\text{temps\_vert} = \min(\text{nb\_véhicules} \times 3\text{s},  30\text{s})
+				\]
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% Slide 3: Résultats & Avantages
+	\begin{frame}{Résultats et avantages}
+		\begin{columns}[T]
+			\begin{column}{0.6\textwidth}
+				\begin{block}{Bénéfices démontrés}
+					\begin{itemize}
+						\item Réduction de 30\% du temps d'attente
+						\item Consommation énergétique < 5W
+						\item Diminution des émissions de CO\textsubscript{2}
+						\item Amélioration de la sécurité routière
+					\end{itemize}
+				\end{block}
+				
+				\begin{block}{Avantages clés}
+					\begin{itemize}
+						\item Solution low-cost
+						\item Autonome (sans cloud)
+						\item Adapté aux contraintes locales
+						\item Compatible énergie solaire
+					\end{itemize}
+				\end{block}
+			\end{column}
+			
+			\begin{column}{0.4\textwidth}
+				\begin{figure}
+					\includegraphics[width=\textwidth]{../images/7segment.png} % Fig. 3.1 du mémoire
+					\caption{Détection en environnement kinois (p. 37)}
+				\end{figure}
+				
+				\begin{figure}
+					\includegraphics[width=\textwidth]{../images/7segment.png} % Fig. 3.3 du mémoire
+					\caption{Prototype physique (p. 49)}
+				\end{figure}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% Slide 4: Limites & Perspectives
+	\begin{frame}{Limites et perspectives}
+		\begin{columns}[T]
+			\begin{column}{0.6\textwidth}
+				\begin{table}
+					\centering
+					\caption{Solutions aux limitations actuelles}
+					\begin{tabular}{p{0.4\textwidth} p{0.5\textwidth}}
+						\toprule
+						\textbf{Limite} & \textbf{Solution proposée} \\
+						\midrule
+						Sensibilité lumineuse & Capteurs IR + recalibrage dynamique \\
+						Détection piétons faible & Migration vers YOLOv8 \\
+						Carrefours isolés & Réseau IoT interconnecté \\
+						Maintenance & Module d'auto-diagnostic \\
+						\bottomrule
+					\end{tabular}
+				\end{table}
+				
+				\vspace{0.5cm}
+				\textbf{Vision 2027}: \\
+				Réduction de 40\% de la congestion sur les axes majeurs de Kinshasa
+			\end{column}
+			
+			\begin{column}{0.4\textwidth}
+				\begin{figure}
+					\includegraphics[width=\textwidth]{../images/cablage.png} % Tableau 2.2 du mémoire
+					\caption{Comparaison des versions YOLO (p. 29)}
+				\end{figure}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	
+	% Slide 5: Conclusion
+	\begin{frame}{Conclusion et valeur ajoutée}
+		\begin{block}{Contribution majeure}
+			\begin{quote}
+				``Un système low-cost, autonome et adaptatif, combinant vision par ordinateur et logique embarquée pour répondre aux défis uniques de Kinshasa'' (p. 32)
+			\end{quote}
+		\end{block}
+		
+		\begin{columns}[T]
+			\begin{column}{0.5\textwidth}
+				\begin{block}{Potentiel}
+					\begin{itemize}
+						\item Blueprint pour villes africaines
+						\item Intégration avec infrastructures existantes
+						\item Base pour systèmes multi-carrefours
+						\item Modèle de mobilité durable
+					\end{itemize}
+				\end{block}
+			\end{column}
+			
+			\begin{column}{0.5\textwidth}
+				\begin{figure}
+					\includegraphics[width=0.8\textwidth]{../images/architecture_du_système.png} % Ajouter une carte si disponible
+					\caption{Potentiel de déploiement}
+				\end{figure}
+			\end{column}
+		\end{columns}
+		
+		\centering
+		\vspace{0.5cm}
+		\color{unikinblue}\rule{\textwidth}{1pt}
+		\textbf{Merci pour votre attention ! Questions ?}
+	\end{frame}
+	
+\end{document}

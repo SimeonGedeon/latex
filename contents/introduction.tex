@@ -1,0 +1,21 @@
+\chapter*{Introduction}
+\addcontentsline{toc}{chapter}{Introduction}
+\markboth{Introduction}{}
+
+La croissance rapide de la population dans les zones urbaines est à l’origine de nombreux défis liés à la mobilité. La ville de Kinshasa, l’une des plus peuplées d’Afrique avec plus de 15 millions d’habitants \citep{MinTransports2020}, illustre bien cette situation. Cette densité urbaine croissante engendre une pression constante sur les infrastructures routières, provoquant des embouteillages chroniques, une insécurité routière persistante, ainsi qu’une pollution accrue due aux émissions de $\text{CO}_2$ \citep{Mbetu2018}.
+
+Les méthodes traditionnelles de gestion des carrefours — telles que le marquage au sol, les feux de signalisation fixes ou encore le robot roulage — montrent aujourd’hui leurs limites. Ces systèmes, fondés sur des minutages prédéfinis et rigides, ne s’adaptent pas aux fluctuations réelles de la circulation. Ils conduisent ainsi à des temps d’attente injustifiés, une consommation excessive de carburant et une aggravation de la congestion urbaine \citep{Kamga2019}.
+
+Dans ce contexte, les systèmes de transport intelligents (STI) apparaissent comme une solution innovante et nécessaire. En intégrant des technologies telles que les capteurs, les caméras de surveillance, l’Internet des objets (IoT) et l’intelligence artificielle, ces systèmes permettent une gestion dynamique et adaptative du trafic en temps réel \citep{Mousavi2020}. Ils visent à améliorer la fluidité de la circulation, à renforcer la sécurité des usagers et à réduire l’impact environnemental du transport routier \citep{EuropeanCommission2024}.
+
+Ce mémoire s’inscrit dans cette dynamique et propose le développement d’un système intelligent de gestion des feux de signalisation à un carrefour, basé sur l’intelligence artificielle et la vision par ordinateur. Nous mettons particulièrement l’accent sur l’utilisation du modèle YOLO pour la détection en temps réel des véhicules \citep{Redmon2018}, ainsi que sur l’intégration matérielle via un micro-ordinateur Raspberry Pi \citep{Nleya2021}.
+
+Pour structurer ce travail, nous avons organisé ce mémoire en trois chapitres :
+
+\begin{itemize}
+	\item Le \textbf{premier chapitre} présente les concepts théoriques et la revue de littérature. Il retrace l’évolution des méthodes de gestion des carrefours — du modèle traditionnel aux systèmes intelligents —, introduit les bases de l’intelligence artificielle et de la vision par ordinateur, explique le fonctionnement de modèles comme YOLO, et met en évidence les avantages ainsi que les limites des solutions existantes.
+	
+	\item Le \textbf{deuxième chapitre} est consacré à la présentation de l’architecture globale du système. Il détaille les composantes matérielles et logicielles retenues pour la conception, et propose une mise au point sur les capacités du système, ses limites et les perspectives d’amélioration envisageables.
+	
+	\item Enfin, le \textbf{troisième chapitre} est dédié à l’implémentation du système. Il décrit la réalisation technique de l’architecture proposée, depuis la conception logicielle jusqu’à l’implémentation matérielle sur un microcontrôleur Arduino, conçu pour reproduire l’architecture cible destinée à fonctionner sur une carte Raspberry Pi.
+\end{itemize}

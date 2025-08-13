@@ -1,0 +1,180 @@
+\chapter{Architecture du Système}\label{architecture_systeme}
+
+Dans le chapitre~\ref{Chap:concept_theorique_revue}, nous avons examiné les systèmes existants de gestion des feux tricolores, notamment ceux à cycles fixes, qui présentent de sérieuses limites face aux réalités actuelles de la circulation urbaine. Leur manque d’adaptabilité face à la densité réelle du trafic engendre souvent des embouteillages, une perte de temps pour les usagers et une consommation excessive de carburant.
+
+Le système que nous proposons dans ce mémoire tente de répondre à ces défis en adoptant une approche basée sur la vision par ordinateur et l’intelligence artificielle. Contrairement à certains projets qui répartissent les fonctions sur plusieurs composants (comme l’utilisation combinée d’un microcontrôleur et d’un ordinateur), nous avons choisi de centraliser l’ensemble du traitement sur un seul Raspberry Pi. Ce choix n’est pas seulement technique : il s’est imposé face aux contraintes matérielles disponibles et à la volonté de concevoir un prototype simple, autonome et facilement déployable.
+
+Ce chapitre décrit l'architecture innovante du système. Contrairement aux solutions centralisées coûteuses, notre approche embarquée sur Raspberry Pi intègre la détection \gls{yolo} temps réel et la régulation adaptative. Nous y détaillons les choix matériels/logiciels, les capacités opérationnelles, et les pistes d'optimisation.
+
+\section{Architecture générale du système}
+
+L’architecture globale repose sur une logique modulaire et autonome, structurée en quatre grands blocs fonctionnels. Toutes les opérations, de la capture d’image, à l’analyse du trafic, jusqu’à la commande des feux, sont gérées localement sur une seule unité : le Raspberry Pi.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{images/architecture_du_système.png}
+	\caption{Architecture générale du système}
+	\label{fig:architecture_du_système}
+\end{figure}
+
+Le système fonctionne selon un cycle séquentiel continu. Une caméra fixée en hauteur capture en temps réel des images nettes du carrefour, fournissant la matière première pour l'analyse. Ces images sont traitées par un modèle d'intelligence artificielle spécialisé dans la détection d'objets, qui identifie précisément les véhicules présents sur chaque voie. 
+
+Suite à cette détection, le système effectue un comptage précis des véhicules par voie, permettant d'évaluer instantanément la densité du trafic. Ces données quantitatives alimentent ensuite un algorithme de prise de décision qui calcule dynamiquement la durée optimale des feux verts pour chaque axe, selon une formule mathématique adaptative. 
+
+Le Raspberry Pi traduit ensuite ces décisions en actions concrètes en commandant directement les feux tricolores (simulés par des LEDs) via ses ports GPIO. Ce cycle complet -- capture, analyse, décision et action -- se répète en boucle indéfiniment, avec chaque phase déclenchée automatiquement à l'expiration du temps de feu attribué à la voie précédente, créant ainsi une régulation totalement autonome et réactive.
+
+\section{Architecture matérielle et logicielle du système}
+
+Le système de régulation développé dans ce mémoire repose sur une architecture matérielle simple, modulaire et entièrement embarquée. Conçue pour répondre aux contraintes d’un environnement urbain comme Kinshasa — où les carrefours sont souvent non standardisés et mal connectés — cette architecture privilégie la compacité, l’autonomie énergétique et la souplesse d’implémentation.
+
+Elle se base principalement sur un nano-ordinateur unique, capable de capter le trafic, de l’analyser à l’aide d’un modèle d’intelligence artificielle, puis de commander les dispositifs de signalisation via des sorties physiques. L’ensemble du traitement s’effectue localement, sans dépendance à une infrastructure externe ni à une connectivité constante.
+
+\subsection{Architecture matérielle}
+
+La partie matérielle de notre système était initialement conçue autour d’un nano-ordinateur mono-carte, le Raspberry Pi, développé par Eben Upton et son équipe à l’Université de Cambridge. Ce choix s’explique par plusieurs avantages : puissance de traitement suffisante pour l’exécution locale des algorithmes, faible consommation énergétique, connectivité native (Wi-Fi, GPIO, USB), et format compact, idéal pour les déploiements embarqués.
+
+\subsubsection{Choix du modèle de Raspberry Pi}
+
+Avant d’opter pour le modèle 4B, une évaluation comparative des versions disponibles a été réalisée, afin d’identifier celui qui répond le mieux aux exigences d’un système de gestion intelligente de trafic. Le tableau suivant présente les principales caractéristiques de quelques modèles :
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{|>{\centering\arraybackslash}m{3cm}
+			|>{\centering\arraybackslash}m{3cm}
+			|>{\centering\arraybackslash}m{3cm}
+			|>{\centering\arraybackslash}m{4cm}|}
+		\hline
+		\rowcolor{gray!20}
+		\textbf{Modèle} & \textbf{Processeur} & \textbf{Mémoire RAM} & \textbf{Connectivité} \\
+		\hline
+		Raspberry Pi 3 B+ & Quad-core Cortex-A53 \newline 1.4 GHz & 1 Go LPDDR2 & Wi-Fi 802.11n, Bluetooth 4.2, Ethernet \\
+		\hline
+		Raspberry Pi 4 B & Quad-core Cortex-A72 \newline 1.5 GHz & 2/4/8 Go LPDDR4 & Wi-Fi 802.11ac, Bluetooth 5.0, Gigabit Ethernet, USB 3.0 \\
+		\hline
+		Raspberry Pi Zero 2 W & Quad-core Cortex-A53 \newline 1 GHz & 512 Mo LPDDR2 & Wi-Fi 802.11n, Bluetooth 4.2 \\
+		\hline
+		Raspberry Pi 5 & Quad-core Cortex-A76 \newline 2.4 GHz & 4 ou 8 Go LPDDR4X & Wi-Fi 6, Bluetooth 5.0, USB 3.0, PCIe \\
+		\hline
+	\end{tabular}\caption{Comparaison de quelques modèles de Raspberry Pi}
+	\label{tab:comparaison_rpit}
+\end{table}
+
+Le Raspberry Pi 4 modèle B a été retenu pour sa puissance, sa polyvalence et sa disponibilité relative sur le marché local. Il dispose notamment :
+
+\begin{itemize}
+	\item D’un processeur ARM Cortex-A72 (quad-core) à 1.5 GHz ;
+	\item De 4 Go de RAM pour le traitement des flux vidéos ;
+	\item De ports GPIO pour contrôler des composants physiques comme les LEDs ou des relais de puissance ;
+	\item D’un port CSI compatible avec les caméras dédiées ;
+	\item D’une connectivité Wi-Fi/Bluetooth native pour une interconnexion à distance.
+\end{itemize}
+
+Enfin, des précautions thermiques sont nécessaires, notamment en cas d’exécution prolongée. Un boîtier ventilé ou un dissipateur thermique peut prévenir les risques de surchauffe.
+
+\subsubsection{Éléments matériels et logiciels}
+
+Les éléments utilisés dans notre système peuvent être classés en deux catégories : les composants matériels (périphériques) et les composants logiciels ou moyens de communication.
+
+Composants logiciels et moyens de communication  
+\begin{itemize}
+	\item Vidéo source : séquence vidéo utilisée comme entrée pour le modèle de détection YOLO, représentant le trafic simulé ou réel ;
+	\item Modèle YOLO (You Only Look Once) : algorithme de vision par ordinateur chargé d’identifier et de compter les véhicules dans la vidéo pour évaluer le flux de circulation ;
+	\item Ordinateur personnel (PC) : unité de traitement exécutant le modèle YOLO et générant les commandes de contrôle des feux, en remplacement temporaire du Raspberry Pi ;
+	\item Communication série : canal de transmission des instructions depuis le PC vers la carte Arduino.
+\end{itemize}
+
+Composants matériels (périphériques)
+\begin{itemize}
+	\item Carte Arduino Uno : interface physique réceptionnant les commandes et pilotant les dispositifs de signalisation ;
+	\item LEDs tricolores (rouge, jaune, vert) : représentant les états lumineux des feux tricolores selon les instructions reçues ;
+	\item Relais 5V opto-isolés : assurant la simulation d’un pilotage électrique sécurisé, prêt pour une évolution vers des feux réels ;
+	\item Résistances et câblage : garantissant la sécurité électrique et la fiabilité du montage ;
+	\item Alimentation stabilisée 5V/3A : fournissant une tension constante et suffisante pour l’ensemble des composants.
+\end{itemize}
+
+
+\subsection{Architecture logicielle}
+
+%\subsubsection{Système d’exploitation et environnement Python}
+
+Le système a été développé sous \texttt{Raspberry Pi OS Lite}, une distribution Debian minimaliste sans interface graphique, optimisée pour les systèmes embarqués à ressources limitées, notamment le Raspberry Pi. Ce choix permet une exécution légère, rapide et sans surcharge inutile.
+
+Le langage Python a été privilégié pour l’implémentation logicielle. Python est un langage de programmation de haut niveau, interprété, orienté objet, simple à lire et à maintenir, il est particulièrement adapté aux projets de prototypage rapide et à la recherche est utile pour l'intelligence artificielle. Développé par \texttt{Guido van Rossum} au centre de recherche CWI à Amsterdam, Python bénéficie d’un riche écosystème de bibliothèques spécialisées, notamment en vision par ordinateur et en IA.
+
+Les bibliothèques principales utilisées sont :
+
+\paragraph{OpenCV-Python} : bibliothèque open source dédiée au traitement d’images et de vidéos. Dans ce projet, \texttt{OpenCV} a permis de :
+	\begin{itemize}
+		\item capturer les flux vidéo en temps réel ;
+		\item traiter chaque frame pour détecter les objets ;
+		\item faciliter l’intégration avec le modèle de détection embarqué.
+	\end{itemize}
+	
+\paragraph{Ultralytics \texttt{YOLOv5sn}} : version allégée du célèbre algorithme de détection d’objets YOLO (\textit{You Only Look Once}). Celui-ci permet une détection en temps réel grâce à une inférence rapide, tout en préservant une précision acceptable sur du matériel à faibles performances.
+	
+\paragraph{RPi.GPIO} et \textbf{GPIO Zero} : bibliothèques destinées au contrôle des broches GPIO du Raspberry Pi, utilisées ici pour piloter les feux de signalisation via les relais ;
+	
+\paragraph{time,} \texttt{threading} : bibliothèques standards de Python utilisées respectivement pour la gestion des temporisations et des processus concurrents dans le système.
+
+
+
+\subsubsection{Comparaison des versions de YOLO}
+
+Plusieurs versions de YOLO ont été testées dans le cadre du développement, chacune présentant ses avantages et limitations selon les contraintes du système embarqué :
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{|l|p{5cm}|p{7cm}|}
+		\hline
+		\textbf{Version YOLO} & \textbf{Avantages} & \textbf{Limites} \\
+		\hline
+		\textbf{YOLOv5} & 
+		Très rapide, précis, largement documenté et actif dans la communauté & 
+		Trop gourmand en ressources pour une exécution fluide sur Raspberry Pi ; provoque des ralentissements et surchauffes \\
+		\hline
+		\textbf{YOLOv8} & 
+		Performance accrue, meilleure précision, interface moderne & 
+		Incompatibilités avec certaines dépendances sous Raspberry Pi OS ; complexité d’intégration \\
+		\hline
+		\textbf{YOLOv4-tiny} & 
+		Léger, rapide, exécutable sur des systèmes embarqués avec inférence \textless{} 100 ms/image & 
+		Moins précis que les versions plus récentes ; performances moyennes en faible luminosité \\
+		\hline
+	\end{tabular}
+	\caption{Comparaison des versions de YOLO testées}
+	\label{tab:comparaison-yolo}
+\end{table}
+
+
+Ce dernier choix a permis une détection fluide, avec un seuil de confiance fixé à 0{,}4, assurant une bonne fiabilité sur des scènes urbaines soumises à des variations de luminosité.
+
+
+\section{Logique de régulation adaptative}
+
+Le système de gestion du trafic repose sur une régulation dynamique du temps de feu vert selon la densité réelle observée. La logique embarquée calcule le temps de passage sur la base du nombre de véhicules détectés, en tenant compte de certaines contraintes fonctionnelles.
+
+Le programme suit un cycle opérationnel clair et récurrent, structuré comme suit :
+
+\begin{enumerate}
+	\item Capture d’une image à partir de la caméra.
+	\item Passage de cette image dans le modèle YOLO pour détecter les véhicules.
+	\item Comptage du nombre de véhicules présents sur chaque voie.
+	\item Application d’une règle d’adaptation : 
+	\begin{center}
+		\textit{temps\_vert} \(=\) \textit{nombre\_vehicules} \(\times\) \textit{3 secondes}
+	\end{center}
+	avec une limite maximale fixée à \textbf{30 secondes}, même en cas de congestion, afin d’assurer l'équilibre entre les voies.
+	\item Activation des LEDs correspondant à la voie prioritaire via les ports \gls{gpio}.
+	\item Passage à la voie suivante, puis répétition du cycle.
+\end{enumerate}
+	
+    Comme le montre le diagramme \ref{fig:diagramme_uml}, la régulation suit une logique prédictive simple mais efficace. La saturation déclenche un mécanisme de report équilibré : les véhicules excédentaires sont traités au cycle suivant, évitant ainsi l'engorgement d'une seule voie.
+    
+    \begin{figure}[H]
+    	\centering
+    	\includegraphics[width=0.4\textwidth]{images/diagramme_uml.png}
+    	\caption{Diagramme d'activité UML du cycle de régulation.}
+    	\label{fig:diagramme_uml}
+    \end{figure}
+
+
